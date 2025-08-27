@@ -1,0 +1,170 @@
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    height: auto;
+    box-shadow: 0 0 10px rgb(138, 138, 138);
+    border-radius: 15px;
+    min-width: 650px;
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cadastro{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    right: 0;
+    background-color: rgb(26, 185, 79);
+    border-top-left-radius: 40%;
+    border-bottom-left-radius: 40%;
+}
+
+.login{
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    left: 0
+    
+}
+
+form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input{
+    width: 250px;
+    height: 30px;
+    border: none;
+    border-radius: 5px;
+    padding: 0 10px;
+    filter: drop-shadow( 0 2em 2em rgba(182, 182, 182, 0.589));
+    box-shadow: 3px 2px 5px rgba(66, 66, 66, 0.774);
+}
+
+.texto2{
+    display: none;
+}
+
+.cadastro h1{
+    transform: translateY(-50px);
+    color: white;
+    font-size: 35px;
+}
+
+.texto1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 15px;
+    color: rgb(20, 165, 20);
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    left: 0
+}
+
+.texto1 img{
+    width: 250px;
+}
+
+
+.cadastro.animado{
+    animation: divCadastro 1s ease forwards;
+}
+
+.texto1.animado{
+    animation: divTexto1 1s ease forwards;
+}
+
+.login.animado{
+    animation: loginAnim 1.5s ease forwards;
+}
+
+
+
+@keyframes divCadastro {
+    0% {
+        clip-path: circle(100%);
+
+    }
+
+    25% {
+        clip-path: circle(25%);
+        right: 25%;
+    }
+
+     50% {
+        right: 50%;
+        opacity: 0.5;
+    }
+
+    75%{
+        right: 50%;
+        opacity: 0.1; 
+    }
+
+    100% {
+        clip-path: circle(100%);
+        opacity: 1;
+        right: 50%;
+        border-radius: 0px;
+        z-index: 1;
+
+    }
+}
+
+    @keyframes divTexto1 {
+    0% {
+
+    }
+
+    25% {
+
+
+    }
+
+     50% {
+ 
+        opacity: 0.2;
+    }
+
+    75%{
+
+        opacity: 0; 
+    }
+
+    100% {
+
+        opacity: 0;
+        left: 50%;
+        border-radius: 0px;
+    }
+
+   
+}
+
+ @keyframes loginAnim {
+        0%{
+            opacity: 0;
+            z-index: 2;
+        }
+
+        100%{
+            opacity: 1;
+            z-index: 2;
+        }
+    }
