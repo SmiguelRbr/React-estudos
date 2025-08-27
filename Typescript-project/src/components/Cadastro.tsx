@@ -6,17 +6,19 @@ function Cadastro() {
   const formRef = useRef<HTMLFormElement>(null)
   const formRef2 = useRef<HTMLDivElement>(null)
   const h1Ref = useRef<HTMLHeadingElement>(null)
+  const texto1Ref = useRef<HTMLDivElement>(null)
+  const texto2Ref = useRef<HTMLDivElement>(null)
+
 
   useEffect(() => {
-    const form = formRef.current
-    const form2 = formRef2.current
-    const h1 = h1Ref.current
+    const texto1 = texto1Ref.current
 
-    if(form && h1 && form2){
+    if(texto1){
       if(animarCadastro == true){
-        form.style.display = 'none'
-        h1.style.display = 'none'
-        form2.style.display = 'flex'
+        texto1.style.display = ''
+      } else {
+        // Restaura elementos quando volta ao cadastro
+        texto1.style.display = 'flex'
       }
     }
   })
@@ -25,21 +27,31 @@ function Cadastro() {
     <div className='container'>
 
 
-      <div className={`login ${animarCadastro ? "animado" : ""}`} ref={formRef2}>
+      <div className={`login ${animarCadastro ? "animado" : "reverso"}`} ref={formRef2}>
         <h1>Login</h1>
 
         <form action="" >
         <input type="email" placeholder='Email' required />
         <input type="password" placeholder='Senha' />
+
+
+         <span>Não tem uma conta? <a href="#" onClick={(e) => {
+            e.preventDefault();
+            setAnimarCadastro(false); 
+          }}>
+            Clique Aqui
+          </a></span>
         </form>
+
+       
       </div>
 
-      <div className={`texto1 ${animarCadastro ? "animado" : ""}`} >
+      <div className={`texto1 ${animarCadastro ? "animado" : "reverso"}`} ref={texto1Ref} >
         <img src="https://img.freepik.com/vetores-gratis/profissionais-de-saude-de-desenhos-animados_23-2148909560.jpg" alt="" />
         <h3>Viva melhor! Melhore sua saúde aqui</h3>
       </div>
 
-      <div className={`cadastro ${animarCadastro ? "animado" : ""}`} >
+      <div className={`cadastro ${animarCadastro ? "animado" : "reverso"}`} >
         <h1 ref={h1Ref}>Cadastro</h1>
 
         <form action="" ref={formRef}>
@@ -57,8 +69,9 @@ function Cadastro() {
         </form>
       </div>
 
-      <div className="texto2">
-          <p>blaballalalala2</p>
+      <div className={`texto2 ${animarCadastro ? "animado" : "reverso"}`} ref={texto2Ref}>
+        <img src="https://img.freepik.com/vetores-gratis/medicos-e-enfermeiros-pormenorizados_52683-60321.jpg" alt="" />
+          <h3>Algum Texto ai</h3>
         </div>
     </div>
   )

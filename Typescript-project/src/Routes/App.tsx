@@ -8,7 +8,7 @@ export function App(){
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/cadastro" element={<Cadastro />} />
+                <Route path="/" element={<Cadastro />} />
                 <Route path="/teste" element={<Teste />} />
             </Routes>
         </BrowserRouter>

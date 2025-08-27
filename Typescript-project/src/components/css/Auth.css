@@ -1,4 +1,4 @@
-.container{
+.container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -12,7 +12,7 @@
     overflow: hidden;
 }
 
-.cadastro{
+.cadastro {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -26,17 +26,23 @@
     border-bottom-left-radius: 40%;
 }
 
-.login{
-    display: none;
+.login {
+    opacity: 0;
+    visibility: hidden;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     position: absolute;
-    left: 0
-    
+    width: 50%;
+    height: 100%;
+    left: 0;
+    background-color: rgb(26, 185, 79);
+    border-top-right-radius: 40%;
+    border-bottom-right-radius: 40%;
+
 }
 
-form{
+form {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -44,27 +50,45 @@ form{
     gap: 10px;
 }
 
-input{
+input {
     width: 250px;
     height: 30px;
     border: none;
     border-radius: 5px;
     padding: 0 10px;
-    filter: drop-shadow( 0 2em 2em rgba(182, 182, 182, 0.589));
+    filter: drop-shadow(0 2em 2em rgba(182, 182, 182, 0.589));
     box-shadow: 3px 2px 5px rgba(66, 66, 66, 0.774);
 }
 
-.texto2{
-    display: none;
+.texto2 {
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 15px;
+    color: rgb(20, 165, 20);
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    right: 0;
+    z-index: 5
 }
 
-.cadastro h1{
+.login h1 {
     transform: translateY(-50px);
     color: white;
     font-size: 35px;
 }
 
-.texto1{
+.cadastro h1 {
+    transform: translateY(-50px);
+    color: white;
+    font-size: 35px;
+}
+
+.texto1 {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -77,23 +101,51 @@ input{
     left: 0
 }
 
-.texto1 img{
+.texto1 img {
+    width: 250px;
+}
+
+.texto2 img {
     width: 250px;
 }
 
 
-.cadastro.animado{
+.cadastro.animado {
     animation: divCadastro 1s ease forwards;
 }
 
-.texto1.animado{
+.texto1.animado {
     animation: divTexto1 1s ease forwards;
 }
 
-.login.animado{
-    animation: loginAnim 1.5s ease forwards;
+.login.animado {
+    animation: loginAnim 0.1s ease forwards;
+    animation-delay: 0.5s;
 }
 
+.texto2.animado {
+    animation: texto2Anim 1s ease forwards;
+    animation-delay: 0.5s;
+}
+
+/* Animações reversas */
+.cadastro.reverso {
+    animation: divCadastroReverso 1s ease forwards;
+
+}
+
+.texto1.reverso {
+    animation: divTexto1Reverso 0.5s ease forwards;
+
+}
+
+.login.reverso {
+    animation: loginAnimReverso 1s ease forwards;
+}
+
+.texto2.reverso {
+    animation: texto2AnimReverso 0.5s ease forwards;
+}
 
 
 @keyframes divCadastro {
@@ -105,46 +157,48 @@ input{
     25% {
         clip-path: circle(25%);
         right: 25%;
-    }
-
-     50% {
-        right: 50%;
         opacity: 0.5;
     }
 
-    75%{
+    50% {
         right: 50%;
-        opacity: 0.1; 
+        opacity: 0;
+    }
+
+    75% {
+        right: 50%;
+        opacity: 0;
     }
 
     100% {
         clip-path: circle(100%);
-        opacity: 1;
+        opacity: 0;
         right: 50%;
-        border-radius: 0px;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        border-top-right-radius: 40%;
+        border-bottom-right-radius: 40%;
         z-index: 1;
 
     }
 }
 
-    @keyframes divTexto1 {
-    0% {
-
-    }
+@keyframes divTexto1 {
+    0% {}
 
     25% {
 
-
+        opacity: 0;
     }
 
-     50% {
- 
-        opacity: 0.2;
+    50% {
+
+        opacity: 0;
     }
 
-    75%{
+    75% {
 
-        opacity: 0; 
+        opacity: 0;
     }
 
     100% {
@@ -152,19 +206,214 @@ input{
         opacity: 0;
         left: 50%;
         border-radius: 0px;
+        display: none;
     }
 
-   
+
 }
 
- @keyframes loginAnim {
-        0%{
-            opacity: 0;
-            z-index: 2;
-        }
-
-        100%{
-            opacity: 1;
-            z-index: 2;
-        }
+@keyframes loginAnim {
+    0% {
+        visibility: unset;
+        opacity: 0.5;
+        display: flex;
     }
+
+    25% {
+        opacity: 0.6;
+    }
+
+
+    50% {
+        opacity: 0.7;
+    }
+
+    75% {
+        opacity: 0.9;
+    }
+
+    100% {
+        visibility: unset;
+        opacity: 1;
+        display: flex;
+        z-index: 5;
+        right: 0;
+    }
+}
+
+@keyframes texto2Anim {
+    0% {
+        visibility: unset;
+        opacity: 0;
+        display: flex;
+    }
+
+    100% {
+        visibility: unset;
+        opacity: 1;
+        display: flex;
+    }
+}
+
+/* Keyframes para animação reversa */
+@keyframes divCadastroReverso {
+    0% {
+        clip-path: circle(50%);
+        opacity: 0.5;
+        left: 0;
+    }
+
+    25% {
+        clip-path: circle(25%);
+        left: 25%;
+        opacity: 0.65;
+    }
+
+    50% {
+        left: 50%;
+        opacity: 0;
+    }
+
+    75% {
+        left: 50%;
+        opacity: 0.85;
+    }
+
+    100% {
+        clip-path: circle(100%);
+        opacity: 1;
+        left: 50%;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        border-top-left-radius: 40%;
+        border-bottom-left-radius: 40%;
+        z-index: 1;
+
+    }
+}
+
+@keyframes divTexto1Reverso {
+    0% {
+        opacity: 0;
+        left: 50%;
+        border-radius: 0px;
+        display: none;
+        z-index: -1;
+    }
+
+    25% {
+        display: none;
+        opacity: 0;
+        display: flex;
+        z-index: -1;
+    }
+
+    50% {
+        opacity: 0;
+        z-index: -1;
+    }
+
+    75% {
+        opacity: 0;
+        z-index: -1;
+    }
+
+    100% {
+        opacity: 1;
+        right: 50%;
+        display: flex;
+    }
+}
+
+@keyframes loginAnimReverso {
+    0% {
+        clip-path: circle(100%);
+        opacity: 0.2;
+    }
+
+    25% {
+        clip-path: circle(25%);
+        left: 25%;
+        opacity: 0.5;
+    }
+
+    50% {
+        left: 50%;
+        opacity: 0.7;
+    }
+
+    75% {
+        left: 50%;
+        opacity: 0.9;
+    }
+
+    100% {
+        clip-path: circle(100%);
+        opacity: 1;
+        left: 50%;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+        border-top-left-radius: 40%;
+        border-bottom-left-radius: 40%;
+        z-index: 1;
+
+    }
+}
+
+@keyframes texto2AnimReverso {
+    0% {
+        visibility: unset;
+        opacity: 0;
+        display: flex;
+    }
+
+    100% {
+        visibility: hidden;
+        opacity: 0;
+        display: flex;
+    }
+}
+
+.cadastro.animado form,
+.cadastro.animado h1 {
+    display: none
+}
+
+.cadastro.reverso form,
+.cadastro.reverso h1 {
+    animation: formAparecer 1s ease forwards;
+}
+
+@keyframes formDesaparecer {
+    0% {
+        opacity: 0;
+        display: flex;
+    }
+
+    50% {
+        opacity: 0;
+        display: flex;
+    }
+
+    100% {
+        opacity: 0;
+        display: none;
+    }
+}
+
+@keyframes formAparecer {
+    0% {
+        opacity: 0;
+        display: none;
+    }
+
+    50% {
+        opacity: 0;
+        display: flex;
+    }
+
+    100% {
+        opacity: 1;
+        display: flex;
+    }
+}
